@@ -1108,12 +1108,15 @@
             "type": "string",
             "description": "Current status of the visit",
             "enum": [
-              "Processing",
-              "Pending Review",
-              "Approved",
+              "Waiting",
+              "In Progress",
               "Completed",
-              "Cancelled",
-              "Rejected"
+              "Processing",
+              "Scheduled",
+              "Completed in clinic",
+              "Not Completed",
+              "Cancelled by client",
+              "Provider Cancelled"
             ],
             "example": "Processing"
           },
@@ -1281,7 +1284,7 @@
           "intake_answers": {
             "x-optional": true,
             "type": "array",
-            "description": "Optional. Submit intake question answers while creating the visit so the\npatient sees them pre-filled when they open the intake form.\n\nSupported question codes:\n- pregnant-breastfeeding-ivf (pregnancy/breastfeeding/IVF status)\n- medications\n- allergies\n- medical-conditions\n",
+            "description": "Submit intake question answers while creating the visit so the\npatient sees them pre-filled when they open the intake form.\n\nSupported question codes:\n- pregnant-breastfeeding-ivf (pregnancy/breastfeeding/IVF status)\n- medications\n- allergies\n- medical-conditions\n",
             "items": {
               "type": "object",
               "required": [
