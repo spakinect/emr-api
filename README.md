@@ -72,64 +72,8 @@ npm run start
 ```
 This command will build your site and automatically open it in your browser.
 
-## 🌐 Hosting on GitHub Pages
+## Deployment
 
-This guide assumes you have a GitHub repository named `emr-api-docs` under your account.
+Pushes to `main` deploy automatically via `.github/workflows/deploy.yml`.
 
-### Configure Docusaurus
-
-Before deployment, you must update the `docusaurus.config.js` file with your GitHub repository details.
-
-```javascript
-// docusaurus.config.js
-const config = {
-  // ...
-  url: 'https://your-username.github.io',
-  baseUrl: '/emr-api-docs/',
-
-  organizationName: 'your-username', 
-  projectName: 'emr-api-docs', 
-  // ...
-};
-```
-
-### First-Time Deployment
-
-The `npm run deploy` command requires a `gh-pages` branch to exist on your repository. You must perform a manual deployment once to create it.
-
-1.  **Build the Project:** Generate the static site files.
-
-```bash
-npm run build
-```
-
-2.  **Deploy the Build:** Navigate into the build directory. Then push its contents to a new `gh-pages` branch.
-
-```bash
-cd build
-git init
-git add -A
-git commit -m "Initial gh-pages deployment"
-git push -f https://example@github.com/api.git HEAD:gh-pages
-```
-
-### Automated Deployment
-
-After the initial setup, you can deploy any changes with a single command. The `npm run deploy` command will automatically build your site and update the `gh-pages` branch.
-
-1.  **Set your Git user (for authentication):**
-
-```bash
-$env:GIT_USER="your-github-username"
-npm run deploy
-```
-
-2.  **Alternatively, use SSH for authentication (if configured):**
-
-```bash
-npm run deploy
-```
-
-### Configure GitHub Pages
-
-The final step is to tell GitHub to serve your site. Go to **Settings > Pages** in your repository and set the **Source** branch to `gh-pages`.
+In the GitHub repo, set **Settings > Pages > Source** to **GitHub Actions** (not a `gh-pages` branch).
