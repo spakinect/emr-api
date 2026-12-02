@@ -14,11 +14,11 @@ VisitData:
       type: string
       description: Current status of the visit
       enum:
+        - Processing
+        - Scheduled
         - Waiting
         - In Progress
         - Completed
-        - Processing
-        - Scheduled
         - Completed in clinic
         - Not Completed
         - Cancelled by client
